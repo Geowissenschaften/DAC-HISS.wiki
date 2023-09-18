@@ -5,41 +5,52 @@
 - Elevated PowerShell access (Administrator privileges).
 - A working internet connection.
 
-## A - Steps in Elevated PowerShell Session
-
-### Verify Elevated PowerShell Session
-
-Before starting the setup, ensure you are running the PowerShell session with Administrator privileges:
-
-```powershell
-(New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-```
-
-(should return: `True`)
+## A - Steps in Elevated PowerShell Prompt
 
 ### Install Chocolatey
+Skip this step for Manual Install
 
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 ```
 
-### Install git:
+### Install Visual Studio Code
 
-```powershell
-choco install --yes git.install
-```
+#### Manual Install:
+[VS Code download](https://code.visualstudio.com/docs/?dv=win64)
 
-### Install Visual Studio Code:
-
+#### Chocolatey Install:
 ```powershell
 choco install vscode --yes --params "/NoDesktopIcon /NoQuicklaunchIcon"
 ```
 
-## B - Steps in User PowerShell Session
+### Install git
+#### Manual Install:
+[git download](https://git-scm.com/download/win)
+
+#### Chocolatey Install:
+```powershell
+choco install --yes git.install
+```
+
+### Install Anaconda
+#### Manual Install:
+[Anaconda download](https://www.anaconda.com/download)
+
+```powershell
+/S /InstallationType=JustMe /RegisterPython
+/D='D:\Anaconda3'
+```
+#### Chocolatey Install:
+```powershell
+choco install --yes anaconda3 --params "/JustMe /D:'D:\Anaconda3'
+```
+
+## B - Steps in Anaconda Powershell Prompt
 
 ### Verify User Session in PowerShell
 
-Before continuing the setup, ensure you are running the PowerShell session with User privileges:
+Before continuing the setup, ensure you are running the PowerShell Prompt with User privileges:
 
 ```powershell
 ((Get-WmiObject -Class Win32_ComputerSystem | Select-Object -ExpandProperty UserName) -eq "$env:USERDOMAIN\$env:USERNAME")
@@ -51,39 +62,41 @@ Before continuing the setup, ensure you are running the PowerShell session with 
 
 ```powershell
 code --install-extension ms-python.python
+```
+
+```powershell
 code --install-extension yzhang.markdown-all-in-one
 ```
 
-### Install Anaconda
-
-```powershell
-choco install --yes anaconda3 --params "/JustMe /AddToPath /D='D:\anaconda3'"
-```
-
-### Clone Qcodes Repositorys
+### Clone Qcodes Repositories
 
 ```powershell
 git clone https://github.com/Geowissenschaften/Qcodes.git D:\Qcodes
+```
+
+```powershell
 git clone https://github.com/Geowissenschaften/Qcodes_contrib_drivers.git D:\Qcodes_contrib_drivers
 ```
 
 ### Setting up Qcodes Development Environment
 
 ```powershell
-conda create --name qcodes_dev
-conda activate qcodes_dev
+conda update --yes -n base -c defaults conda
+conda create --yes --name qcodes
+conda activate qcodes
 conda install --yes pip git pytest
 
-& "D:\anaconda3\envs\qcodes_dev\Scripts\pip" install --requirement D:\Qcodes\requirements.txt
-& "D:\anaconda3\envs\qcodes_dev\Scripts\pip" install --editable D:\Qcodes
+pip install --requirement D:\Qcodes\requirements.txt
+pip install --editable D:\Qcodes
 
-& "D:\anaconda3\envs\qcodes_dev\Scripts\pip" install --editable C:\pCloud\DCEM\qcodes\Qcodes_contrib_drivers_dev
+pip install --editable D:\Qcodes\[test]
+
+
+pip install --recurse-submodules --editable D:\Qcodes_contrib_drivers
 
 ```
 
-```
 
-```
 
 ### Run Qcodes Tests
 
@@ -99,5 +112,12 @@ pytest --cov=qcodes --cov-report xml --cov-config=setup.cfg
 ```powershell
 conda install -c anaconda ipykernel
 python -m ipykernel install --user --name=qcodes
+```
+
+### Clone DAC-HISS Repositorys
+
+```powershell
+git clone https://github.com/Geowissenschaften/DAC-HISS.git D:\DAC-HISS
+git clone https://github.com/Geowissenschaften/DAC-HISS.wiki.git D:\DAC-HISS.wiki
 ```
 
