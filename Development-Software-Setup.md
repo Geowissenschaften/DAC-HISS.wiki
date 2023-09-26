@@ -92,7 +92,7 @@ pip install --editable D:\Qcodes
 pip install --editable D:\Qcodes\[test]
 
 
-pip install --recurse-submodules --editable D:\Qcodes_contrib_drivers
+pip install --editable D:\Qcodes_contrib_drivers
 
 ```
 
