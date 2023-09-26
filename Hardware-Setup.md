@@ -46,7 +46,7 @@
 
 ##  Microscope stage
 
-### [XYZ Axis Controller](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=1704)
+### [XYZ Axis Controller BSC 203](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=1704)
 - [ ] driver ready
 
 * Seriennr 70233194
