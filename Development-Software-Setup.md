@@ -71,11 +71,17 @@ code --install-extension yzhang.markdown-all-in-one
 ### Clone Qcodes Repositories
 
 ```powershell
-git clone https://github.com/Geowissenschaften/Qcodes.git D:\Qcodes
+git clone --recurse-submodules https://github.com/Geowissenschaften/Qcodes.git D:\Qcodes
+Set-Location D:\Qcodes
+git remote add upstream https://github.com/QCoDeS/Qcodes.git
+git fetch --tags upstream
 ```
 
 ```powershell
-git clone https://github.com/Geowissenschaften/Qcodes_contrib_drivers.git D:\Qcodes_contrib_drivers
+git clone --recurse-submodules https://github.com/Geowissenschaften/Qcodes_contrib_drivers.git D:\Qcodes_contrib_drivers
+Set-Location D:\Qcodes_contrib_drivers
+git remote add upstream https://github.com/QCoDeS/Qcodes_contrib_drivers.git
+git fetch --tags upstream
 ```
 
 ### Setting up Qcodes Development Environment
@@ -86,17 +92,10 @@ conda create --yes --name qcodes
 conda activate qcodes
 conda install --yes pip git pytest
 
-pip install --requirement D:\Qcodes\requirements.txt
-pip install --editable D:\Qcodes
-
-pip install --editable D:\Qcodes\[test]
-
+pip install --editable D:\Qcodes\[test] --requirement D:\Qcodes\requirements.txt
 
 pip install --editable D:\Qcodes_contrib_drivers
-
 ```
-
-
 
 ### Run Qcodes Tests
 
@@ -104,7 +103,7 @@ Navigate to the Qcodes directory and execute tests:
 
 ```powershell
 Set-Location D:\Qcodes
-pytest --cov=qcodes --cov-report xml --cov-config=setup.cfg
+pytest --cov=qcodes --cov-report xml --cov-config=pyproject.toml
 ```
 
 ### Add Jupyter Support
