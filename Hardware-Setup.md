@@ -1,10 +1,11 @@
 # Coordinate System:
 
-right-handed
-+X Direction of Beam
-+Z Up (Gravity)
+* right-handed
+* +X Direction of Beam
+* +Z Up (Gravity)
 
 threfore:
+
 +Y Direction of Microscope Stage
 
 
