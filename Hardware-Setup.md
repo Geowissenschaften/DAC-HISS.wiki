@@ -8,7 +8,7 @@ threfore:
 
 +Y Direction of Microscope Stage
 
-![coordinate-system](images\coordinate-system.png)
+![coordinate-system](images/coordinate-system.png)
 
 
 # Hardware Setup
