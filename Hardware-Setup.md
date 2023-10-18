@@ -4,10 +4,6 @@
 * +X Direction of Beam
 * +Z Up (Gravity)
 
-threfore:
-
-+Y Direction of Microscope Stage
-
 ![coordinate-system](images/coordinate-system.png)
 
 
