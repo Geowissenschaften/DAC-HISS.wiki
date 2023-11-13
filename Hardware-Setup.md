@@ -11,7 +11,7 @@
 ## Collimator
 
 ### [Motorized Pitch and Yaw Platform](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=9632)
-- [*] driver ready
+- [x] driver ready
 * Phi - [KDC101 - K-Cube Brushed DC Servo Motor Controller]( https://www.thorlabs.com/thorproduct.cfm?partnumber=KDC101)
 * Theta - [KDC101 - K-Cube Brushed DC Servo Motor Controller]( https://www.thorlabs.com/thorproduct.cfm?partnumber=KDC101)
 * USB controlled
@@ -47,7 +47,7 @@
 ##  Microscope stage
 
 ### [XYZ Axis Controller BSC 203](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=1704)
-- [*] driver ready
+- [x] driver ready
 
 * Seriennr 70233194
 
